@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CEC Event Hub – Let's Not Miss Anything | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient">
+
+<header class="site-header">
+    <div class="brand">
+        <span class="brand-logo">🎓</span>
+        <span class="brand-text">CEC Event Hub – Let's Not Miss Anything</span>
+    </div>
+</header>
+
+<main>
+    <div class="container card">
+        <h1 class="title">Welcome Back</h1>
+        <p class="subtitle">Sign in to manage or explore campus events.</p>
+
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username">
+
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password">
+
+        <label for="role">Login as</label>
+        <select id="role">
+            <option value="admin">Admin</option>
+            <option value="student" selected>Student</option>
+        </select>
+
+        <button class="btn-primary" onclick="login()">Login</button>
+
+        <p class="muted">
+            Don't have an account?
+            <a href="signup.html">Create one</a>
+        </p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <small>© 2025 CEC Event Hub – Let's Not Miss Anything</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

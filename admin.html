@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CEC Event Hub – Let's Not Miss Anything | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient">
+
+<header class="site-header">
+    <div class="brand">
+        <span class="brand-logo">🛠️</span>
+        <div>
+            <div class="brand-text">CEC Event Hub – Let's Not Miss Anything</div>
+            <div class="muted small" id="adminDeptLabel"></div>
+        </div>
+    </div>
+    <nav class="nav-right">
+        <button class="icon-bell" id="notifBell" aria-label="Notifications">
+            🔔
+            <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <button class="btn-secondary" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <div class="container card admin-layout">
+        <div>
+            <h1 class="title">Admin – Add Event</h1>
+            <p class="subtitle">Create department events, post announcements and track participation.</p>
+
+            <!-- Announcements -->
+            <section class="section-block">
+                <h2>Post Announcement</h2>
+                <label for="announcementText">Announcement</label>
+                <textarea id="announcementText" placeholder="Enter announcement for students..."></textarea>
+                <button class="btn-primary" onclick="addAnnouncement()">Post Announcement</button>
+
+                <h3>All Announcements</h3>
+                <div id="announcementListAdmin"></div>
+            </section>
+
+            <!-- Event Creation -->
+            <section class="section-block">
+                <h2>Create New Event</h2>
+
+                <label for="eventTitle">Event Title</label>
+                <input type="text" id="eventTitle" placeholder="Event Title">
+
+                <label for="eventDate">Event Date</label>
+                <input type="date" id="eventDate" placeholder="Event Date">
+
+                <label for="eventCategory">Category</label>
+                <select id="eventCategory">
+                    <option value="General">General</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Sports">Sports</option>
+                </select>
+
+                <label for="eventPriority">Priority</label>
+                <select id="eventPriority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <p class="muted small">High priority events appear first and are auto-assigned to admins in your department.</p>
+
+                <label for="eventLimit">Registration limit (optional)</label>
+                <input type="number" id="eventLimit" placeholder="Registration limit (optional)" min="0">
+
+                <label for="eventTime">Event Time</label>
+                <input type="text" id="eventTime" placeholder="Event Time">
+
+                <label for="eventVenue">Venue</label>
+                <input type="text" id="eventVenue" placeholder="Venue">
+
+                <label for="eventDetails">Event Details</label>
+                <textarea id="eventDetails" placeholder="Event Details"></textarea>
+
+                <!-- Event Poster / Image -->
+                <label for="eventPoster">Event Poster / Image (optional)</label>
+                <input type="file" id="eventPoster" accept="image/*">
+                <p class="muted small">Tip: Use a vertical poster (like Instagram story) for best look.</p>
+
+                <button class="btn-primary" onclick="addEvent()">Add Event</button>
+            </section>
+        </div>
+
+        <div>
+            <!-- Event List -->
+            <section class="section-block">
+                <h2>All Events (Your Department)</h2>
+                <div id="eventList"></div>
+            </section>
+
+            <!-- Analytics -->
+            <section class="section-block">
+                <h2>Event Analytics</h2>
+                <div id="analyticsBox"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Participants Modal -->
+    <div id="participantModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="participantModalTitle">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeParticipantPreview()">✕</button>
+            <h3 id="participantModalTitle">Participants Preview</h3>
+            <div id="participantPreviewContent"></div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notifModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeNotifCenter()">✕</button>
+            <h3 id="notifModalTitle">Notifications</h3>
+            <div id="notifList" class="notif-list"></div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <small>© 2025 CEC Event Hub – Let's Not Miss Anything</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

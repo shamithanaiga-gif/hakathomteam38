@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CEC Event Hub – Let's Not Miss Anything | Event Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient">
+<header class="site-header">
+    <div class="brand">
+        <span class="brand-logo">✅</span>
+        <span class="brand-text">CEC Event Hub – Let's Not Miss Anything</span>
+    </div>
+</header>
+
+<main>
+    <div class="container card">
+        <h1 class="title">Mark Attendance</h1>
+        <p class="subtitle">Confirm your presence for this event.</p>
+
+        <div id="attendanceInfo"></div>
+        <button id="attendBtn" class="btn-primary">Mark My Attendance</button>
+        <p class="muted small">
+            Note: You must be logged in as a student in another tab for this to work.
+        </p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <small>© 2025 CEC Event Hub – Let's Not Miss Anything</small>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    function getEventIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('eventId');
+    }
+
+    function initAttendance() {
+        const eventId = getEventIdFromUrl();
+        const infoBox = document.getElementById("attendanceInfo");
+        const btn = document.getElementById("attendBtn");
+
+        if (!eventId) {
+            infoBox.innerHTML = "<p>Invalid attendance link.</p>";
+            btn.disabled = true;
+            return;
+        }
+
+        const events = JSON.parse(localStorage.getItem("events")) || [];
+        const ev = events.find(e => e.id === eventId);
+        if (!ev) {
+            infoBox.innerHTML = "<p>Event not found.</p>";
+            btn.disabled = true;
+            return;
+        }
+
+        infoBox.innerHTML = `<p>Event: <b>${ev.title}</b><br>Date: ${ev.date}<br>Venue: ${ev.venue}</p>`;
+
+        btn.onclick = function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if (!user || user.role !== 'student') {
+                alert("Please login as a student in another tab and then refresh this page.");
+                return;
+            }
+
+            let attend = JSON.parse(localStorage.getItem("attendance")) || [];
+            const already = attend.find(a => a.eventId === eventId && a.student === user.username);
+            if (already) {
+                alert("Attendance already marked.");
+                return;
+            }
+
+            attend.push({
+                eventId,
+                student: user.username,
+                time: new Date().toISOString()
+            });
+            localStorage.setItem("attendance", JSON.stringify(attend));
+            alert("Attendance marked successfully!");
+        };
+    }
+
+    initAttendance();
+</script>
+</body>
+</html>

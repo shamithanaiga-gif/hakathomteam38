@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CEC Event Hub – Let's Not Miss Anything | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- QR library for registration confirmation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-gradient">
+
+<header class="site-header">
+    <div class="brand">
+        <span class="brand-logo">📅</span>
+        <span class="brand-text">CEC Event Hub – Let's Not Miss Anything</span>
+    </div>
+    <nav class="nav-right">
+        <button class="icon-bell" id="notifBell" aria-label="Notifications">
+            🔔
+            <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+        <button class="btn-secondary" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <div class="container card">
+        <h1 class="title">Student Dashboard</h1>
+        <p class="subtitle">Stay updated with all college events and never miss a thing.</p>
+
+        <section class="section-block">
+            <h2>Announcements</h2>
+            <div id="announcementListStudent"></div>
+        </section>
+
+        <section class="section-block">
+            <h2>Available Events</h2>
+
+            <label for="filterEvents">Filter events</label>
+            <select id="filterEvents" onchange="renderStudentEvents()">
+                <option value="all">All</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+            </select>
+
+            <div id="eventListStudent"></div>
+        </section>
+    </div>
+</main>
+
+<!-- Registration confirmation QR modal -->
+<div id="studentQrModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="studentQrTitle">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeStudentQR()">✕</button>
+        <h3 id="studentQrTitle">Registration Confirmed ✅</h3>
+        <p>Show this QR code at the event as your registration proof.</p>
+        <div id="studentQrCode" style="margin:20px auto; width:200px; height:200px;"></div>
+    </div>
+</div>
+
+<!-- Notifications Modal -->
+<div id="notifModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeNotifCenter()">✕</button>
+        <h3 id="notifModalTitle">Notifications</h3>
+        <div id="notifList" class="notif-list"></div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <small>© 2025 CEC Event Hub – Let's Not Miss Anything</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
